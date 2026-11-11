@@ -1,0 +1,346 @@
+(footprint "USB_C_Plug_XKB_U261-241N-4BS60"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "USB Type-C 24P male plug, straddle mount, PCB T=0.80mm, XKB U261-241N-4BS60 (LCSC C319150); pad-compatible: SHOU HAN TYPE-C 24P-GTJB 040 (LCSC C3151751). Board shoulder edge at y=+1.08, 6.10mm wide tongue (R0.3) protruding to y=+1.98 (see Dwgs.User). https://www.lcsc.com/datasheet/C319150.pdf")
+	(tags "USB C Type-C plug male straddle board edge 0.8mm")
+	(property "Reference" "REF**"
+		(at 0 -1.9 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "USB_C_Plug_XKB_U261-241N-4BS60"
+		(at 0 7 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.lcsc.com/datasheet/C319150.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "USB Type-C plug, straddle mount, 0.8mm PCB"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -4.65 1.08)
+		(end -3.05 1.08)
+		(stroke
+			(width 0.05)
+			(type dash)
+		)
+		(layer "Dwgs.User")
+	)
+	(fp_line
+		(start 3.05 1.08)
+		(end 4.65 1.08)
+		(stroke
+			(width 0.05)
+			(type dash)
+		)
+		(layer "Dwgs.User")
+	)
+	(fp_line
+		(start -3.05 1.08)
+		(end -3.05 1.68)
+		(stroke
+			(width 0.05)
+			(type dash)
+		)
+		(layer "Dwgs.User")
+	)
+	(fp_line
+		(start 3.05 1.08)
+		(end 3.05 1.68)
+		(stroke
+			(width 0.05)
+			(type dash)
+		)
+		(layer "Dwgs.User")
+	)
+	(fp_line
+		(start -2.75 1.98)
+		(end 2.75 1.98)
+		(stroke
+			(width 0.05)
+			(type dash)
+		)
+		(layer "Dwgs.User")
+	)
+	(fp_arc
+		(start -3.05 1.68)
+		(mid -2.962132 1.892132)
+		(end -2.75 1.98)
+		(stroke
+			(width 0.05)
+			(type dash)
+		)
+		(layer "Dwgs.User")
+	)
+	(fp_arc
+		(start 2.75 1.98)
+		(mid 2.962132 1.892132)
+		(end 3.05 1.68)
+		(stroke
+			(width 0.05)
+			(type dash)
+		)
+		(layer "Dwgs.User")
+	)
+	(fp_text user "PCB EDGE"
+		(at 0 2.5 0)
+		(layer "Dwgs.User")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(fp_rect
+		(start -4.125 1.38)
+		(end 4.125 11.88)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.2 1.38)
+		(end -3.2 -0.74)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 3.2 1.38)
+		(end 3.2 -0.74)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.2 -0.74)
+		(end 3.2 -0.74)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_rect
+		(start -4.25 -1.0)
+		(end 4.25 12.13)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_rect
+		(start -4.25 -1.0)
+		(end 4.25 12.13)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "A1" smd rect
+		(at 2.75 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A2" smd rect
+		(at 2.25 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A3" smd rect
+		(at 1.75 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A4" smd rect
+		(at 1.25 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A5" smd rect
+		(at 0.75 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A6" smd rect
+		(at 0.25 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A7" smd rect
+		(at -0.25 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A8" smd rect
+		(at -0.75 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A9" smd rect
+		(at -1.25 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A10" smd rect
+		(at -1.75 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A11" smd rect
+		(at -2.25 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A12" smd rect
+		(at -2.75 0.03)
+		(size 0.3 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B1" smd rect
+		(at -2.75 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "B2" smd rect
+		(at -2.25 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "B3" smd rect
+		(at -1.75 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "B4" smd rect
+		(at -1.25 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "B5" smd rect
+		(at -0.75 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "B6" smd rect
+		(at -0.25 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "B7" smd rect
+		(at 0.25 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "B8" smd rect
+		(at 0.75 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "B9" smd rect
+		(at 1.25 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "B10" smd rect
+		(at 1.75 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "B11" smd rect
+		(at 2.25 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "B12" smd rect
+		(at 2.75 0.03)
+		(size 0.3 1.5)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(pad "S1" smd rect
+		(at 3.6 -0.03)
+		(size 0.7 1.4)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "S1" smd rect
+		(at -3.6 -0.03)
+		(size 0.7 1.4)
+		(layers "B.Cu" "B.Paste" "B.Mask")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/ambit_usbc.3dshapes/USB_C_Plug_XKB_U261-241N-4BS60.step"
+		(offset
+			(xyz 0 -11.74 -0.4)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

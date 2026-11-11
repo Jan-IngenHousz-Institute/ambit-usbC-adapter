@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "ambit_usbc")(type "KiCad")(uri "${KIPRJMOD}/ambit_usbc.pretty")(options "")(descr "Ambit USB-C adapter local footprints"))
+)

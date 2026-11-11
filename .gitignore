@@ -1,0 +1,5 @@
+ambit-usbC-adapter_order_50pcs.xlsx
+ambit-usbC-adapter-backups/
+*.kicad_prl
+fp-info-cache
+fab/ambit-usbC-adapter.step

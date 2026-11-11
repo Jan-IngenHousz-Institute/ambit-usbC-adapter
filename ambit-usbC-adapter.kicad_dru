@@ -1,0 +1,67 @@
+(version 1.1)
+#----------------------------------------------------------------------------------------------------
+# AISLER custom DRC rules.
+# Make Hardware less Hard. 
+#----------------------------------------------------------------------------------------------------
+# We created these custom rules to warn you if your design hits our manufacturing bounderies. 
+# You can disable the custom rules by commenting them out, though we advise against it.  
+# These rules are valid as of May 2024, please check for updated ones on our forum.
+# Please also note that these rules do not catch every single manufacturing limit. 
+# If you are not certain please check the documentation on our website. 
+#----------------------------------------------------------------------------------------------------
+
+# As our tooling is finite we only support certain trough hole sizes. 
+# Please keep the plated trough holes below 5.6mm in diameter. 
+# We provide a community post for more details: 
+# https://community.aisler.net/t/plated-and-non-plated-holes/50
+
+(rule "Max Drill Hole Size PTH"
+    (constraint hole_size (max 5.6mm))
+    (condition "A.Pad_Type == 'Through-hole'"))
+
+#----------------------------------------------------------------------------------------------------
+# We dont support micro or buried vias
+
+(rule "Disallow buried via"
+   (constraint disallow buried_via))
+
+(rule "Disallow micro via"
+   (constraint disallow micro_via))
+
+#----------------------------------------------------------------------------------------------------
+# The Soldermask is pulled back by a bit to account for slight missalignment during manufacturing. 
+# We do this on our own, please keep the soldermask margin set to 0. 
+ 
+(rule "Disallow solder mask margin overrides"
+    (constraint assertion "A.Soldermask_Margin_Override == 0mm || A.Soldermask_Margin_Override == null")
+    (condition "A.Type == 'Pad'"))
+
+#----------------------------------------------------------------------------------------------------
+
+#----------------------------------------------------------------------------------------------------
+# Ambit USB-C adapter additions: AISLER 2 layer 0.8mm stackup is only offered with 70um copper + ENIG
+# (https://community.aisler.net/t/2-layers-0-8mm-70-m-stackup/5526). Limits below follow the
+# "2 Layer 70um ENIG" design rules (https://community.aisler.net/t/2-layer-1-6mm-70-m-enig-design-rules/5465).
+
+(rule "70um Cu: min track width"
+    (constraint track_width (min 0.175mm)))
+
+(rule "70um Cu: copper to copper"
+    (constraint clearance (min 0.175mm))
+    (condition "A.Type != 'Zone' || B.Type != 'Zone'"))
+
+(rule "70um Cu: via drill and annular ring"
+    (constraint hole_size (min 0.25mm) (max 0.45mm))
+    (constraint annular_width (min 0.175mm))
+    (condition "A.Type == 'Via'"))
+
+(rule "PTH drill and annular ring"
+    (constraint hole_size (min 0.5mm))
+    (constraint annular_width (min 0.3mm))
+    (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'"))
+
+(rule "NPTH to copper"
+    (constraint hole_clearance (min 0.25mm)))
+
+(rule "Copper to board edge"
+    (constraint edge_clearance (min 0.3mm)))
