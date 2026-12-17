@@ -1,12 +1,12 @@
-%TF.GenerationSoftware,KiCad,Pcbnew,9.0.2*%
-%TF.CreationDate,2026-10-22T13:28:28+02:00*%
-%TF.ProjectId,ambit-usbC-adapter,616d6269-742d-4757-9362-432d61646170,1.0*%
+%TF.GenerationSoftware,KiCad,Pcbnew,10.0.3*%
+%TF.CreationDate,2026-11-12T12:53:01+01:00*%
+%TF.ProjectId,ambit-usbC-adapter,616d6269-742d-4757-9362-432d61646170,1.1*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Paste,Bot*%
 %TF.FilePolarity,Positive*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 9.0.2) date 2026-10-22 13:28:28*
+G04 Created by KiCad (PCBNEW 10.0.3) date 2026-11-12 12:53:01*
 %MOMM*%
 %LPD*%
 G01*

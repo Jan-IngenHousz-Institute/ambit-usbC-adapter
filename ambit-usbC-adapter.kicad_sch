@@ -7,7 +7,7 @@
 	(title_block
 		(title "Ambit USB-C adapter (CH9102F)")
 		(date "2026-10-22")
-		(rev "1.0")
+		(rev "1.1")
 		(comment 1 "USB-C <-> Ambit FFC serial bridge")
 	)
 	(lib_symbols

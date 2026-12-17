@@ -301,7 +301,7 @@ def main():
     sch = ['kicad_sch', ['version', 20250114], ['generator', Q('eeschema')], ['generator_version', Q('9.0')],
            ['uuid', Q(ROOT_UUID)], ['paper', Q('A4')],
            ['title_block', ['title', Q('Ambit USB-C adapter (CH9102F)')], ['date', Q('2026-10-22')],
-            ['rev', Q('1.0')], ['comment', 1, Q('Android phone USB-C <-> Ambit FFC serial bridge')],
+            ['rev', Q('1.1')], ['comment', 1, Q('Android phone USB-C <-> Ambit FFC serial bridge')],
             ['comment', 2, Q('Fab: AISLER 2L 0.8mm 70um ENIG, hand assembled')]],
            ['lib_symbols'] + [syms[k] for k in lib_ids]] + items + \
           [['sheet_instances', ['path', Q('/'), ['page', Q('1')]]], ['embedded_fonts', 'no']]
