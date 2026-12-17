@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KICAD_CLI = 'C:/Program Files/KiCad/9.0/bin/kicad-cli.exe'
+KICAD_CLI = os.environ.get('KICAD_DIR', 'C:/Program Files/KiCad/10.0').replace('\\', '/') + '/bin/kicad-cli.exe'
 
 EXPECTED = {
     # Ambit FFC, AmbitFlasher "FLIPPED" pinout (mirror of Ambit J1)
@@ -39,7 +39,7 @@ EXPECTED = {
 
 def read_nets(path):
     with open(path, encoding='utf-8') as f:
-        text = f.read()
+        text = re.sub(r'\s+', ' ', f.read())   # KiCad 10 writes one token per line
     where = {}
     for chunk in text.split('(net (code ')[1:]:
         name = re.search(r'\(name "([^"]*)"\)', chunk).group(1).lstrip('/')

@@ -14,7 +14,7 @@ import zipfile
 
 PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = 'ambit-usbC-adapter'
-CLI = 'C:/Program Files/KiCad/9.0/bin/kicad-cli.exe'
+CLI = os.environ.get('KICAD_DIR', 'C:/Program Files/KiCad/10.0').replace('\\', '/') + '/bin/kicad-cli.exe'
 SCH = os.path.join(PROJ, NAME + '.kicad_sch')
 PCB = os.path.join(PROJ, NAME + '.kicad_pcb')
 FAB = os.path.join(PROJ, 'fab')

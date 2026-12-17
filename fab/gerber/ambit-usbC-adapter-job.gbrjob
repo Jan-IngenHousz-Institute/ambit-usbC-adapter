@@ -3,18 +3,18 @@
     "GenerationSoftware": {
       "Vendor": "KiCad",
       "Application": "Pcbnew",
-      "Version": "9.0.2"
+      "Version": "10.0.3"
     },
-    "CreationDate": "2026-10-22T13:28:28+02:00"
+    "CreationDate": "2026-11-12T12:53:01+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "ambit-usbC-adapter",
       "GUID": "616d6269-742d-4757-9362-432d61646170",
-      "Revision": "1.0"
+      "Revision": "1.1"
     },
     "Size": {
-      "X": 17.05,
+      "X": 14.05,
       "Y": 27.95
     },
     "LayerNumber": 2,
