@@ -126,8 +126,8 @@ VIAS = [  # (net, x, y)
 SILK = [  # (layer, text, x, y, size, rotation)
     ('F.SilkS', '+5V', -4.1, 10.1, 0.8, 90),
     ('F.SilkS', 'FLPPD', 4.1, 10.5, 0.8, 90),
-    ('B.SilkS', 'AMBIT', 0.0, 10.1, 1.0, 0),
-    ('B.SilkS', 'v1.2', 0.0, 11.9, 0.8, 0),
+    # crosses three open vias, so the silkscreen is cut there (3 DRC warnings)
+    ('B.SilkS', 'Ambit to USB\nJII-2026-LC\nv1.2', -0.1, 8.0, 0.8, 0),
 ]
 
 

@@ -1,8 +1,26 @@
 ** Drc report for ambit-usbC-adapter.kicad_pcb **
-** Created on 2026-12-17T22:27:06 **
+** Created on 2026-12-18T09:55:20 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 0 DRC violations **
+** Found 3 DRC violations **
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(149.9000 mm, 108.0000 mm): PCB text 'Ambit to USB
+JII-2026-LC
+v1.2' on B.Silkscreen
+    @(153.1000 mm, 106.3000 mm): Via [/DTR] on F.Cu - B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(149.9000 mm, 108.0000 mm): PCB text 'Ambit to USB
+JII-2026-LC
+v1.2' on B.Silkscreen
+    @(151.9500 mm, 106.1000 mm): Via [/Txd] on F.Cu - B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(149.9000 mm, 108.0000 mm): PCB text 'Ambit to USB
+JII-2026-LC
+v1.2' on B.Silkscreen
+    @(151.3000 mm, 108.4500 mm): Via [/Rxd] on F.Cu - B.Cu
 
 ** Found 0 unconnected pads **
 

@@ -97,7 +97,8 @@ capacitors crack when the board bends.
   is the lowest point, 1.4 mm below the board.
 - Leave a small pocket at the two break-off bridges, or file the stubs flat.
 - The FFC latch opens upwards to 1.87 mm, so insert the cable before you close the case.
-- Export the STEP model with `python scripts/export_fab.py`. It is not in the repository.
+- The STEP model is not in the repository. Download `ambit-usbC-adapter.step` from the
+  release, or export it with `python scripts/export_fab.py`.
 
 ## Parts
 
@@ -178,7 +179,8 @@ python scripts/render_pcb.py out.png F.Cu,Edge.Cuts                # layer rende
 
 - Nobody has built any revision yet. Build a small batch and go through the bring-up steps
   before you order in volume. ERC, DRC with AISLER's rules, and a netlist check against the
-  pinout above all pass.
+  pinout above all pass. DRC gives three warnings because the bottom text crosses three
+  open vias, so those letters will have small gaps.
 - **Board thickness and the plug.** The plug is made for 0.80 ± 0.05 mm. AISLER's boards are
   0.8 mm ± 10 %, so a board at the edge of that range may be tight or loose in the plug.
 - How AISLER fits the plug, and what the assembly costs.
