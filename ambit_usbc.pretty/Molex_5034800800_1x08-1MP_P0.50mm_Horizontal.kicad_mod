@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "8.0")
 	(layer "F.Cu")
-	(descr "Molex 503480-0800 Easy-On FFC/FPC connector, 0.5mm pitch, 8 pos, right angle. Land pattern reused unchanged from ambit_v1.0/ambit_library (proven on Ambit and AmbitFlasher); cable enters from the +Y side (away from the signal pads).")
+	(descr "Molex 503480-0800 Easy-On FFC/FPC connector, 0.5mm pitch, 8 pos, right angle, dual contact. Land pattern = Molex drawing 503480 (signal pads 0.3 x 0.7, nail pads 0.3 x 1.0, 3.5 over pads), for machine assembly. Body 5.7 x 3.6 x 1.0 mm; the closed latch (F.Fab, not in the courtyard) reaches y = -1.7, so keep parts taller than 0.4 mm out of there; open it is 1.87 mm high. Cable enters from the +Y side; board edge at y = +2.45.")
 	(tags "connector Molex 503480 FFC FPC 0.5mm horizontal")
 	(property "Reference" "REF**"
 		(at -2.555 -1.76 -90)
@@ -96,7 +96,7 @@
 	)
 	(fp_line
 		(start -2.16 -0.55)
-		(end -2.16 -1.75)
+		(end -2.16 -1.35)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -125,8 +125,8 @@
 		(uuid "fe42a276-eb34-4846-881f-ee2ee24be90f")
 	)
 	(fp_line
-		(start -3.05 -1.95)
-		(end -3.05 3.3)
+		(start -3.05 -1.6)
+		(end -3.05 2.55)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -135,8 +135,8 @@
 		(uuid "c8439acb-5e61-4666-9fca-dd519a69afe5")
 	)
 	(fp_line
-		(start -3.05 3.3)
-		(end 3.05 3.3)
+		(start -3.05 2.55)
+		(end 3.05 2.55)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -145,18 +145,18 @@
 		(uuid "4de7ac33-74f5-45a3-9e98-71e3f1fac94b")
 	)
 	(fp_line
-		(start 3.05 -1.95)
-		(end -3.05 -1.95)
+		(start 3.05 -1.6)
+		(end -3.05 -1.6)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "6fee8088-d491-43a5-a397-b636b2d4a010")
+		(uuid "97152eb7-5af8-57ae-9795-af08a30d4d9c")
 	)
 	(fp_line
-		(start 3.05 3.3)
-		(end 3.05 -1.95)
+		(start 3.05 2.55)
+		(end 3.05 -1.6)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -165,7 +165,7 @@
 		(uuid "dbcc57e1-c69f-45cd-bca1-38224eaf9823")
 	)
 	(fp_line
-		(start -2.85 -1.2)
+		(start -2.85 -1.3)
 		(end -2.85 2.3)
 		(stroke
 			(width 0.1)
@@ -175,7 +175,37 @@
 		(uuid "88267b97-b52a-453a-a1cb-95c4688b225a")
 	)
 	(fp_line
-		(start -2.25 -1.2)
+		(start -2.4 -1.3)
+		(end -2.4 -1.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5d5543b1-3111-5717-994b-5430e7c60f3d")
+	)
+	(fp_line
+		(start -2.4 -1.7)
+		(end 2.4 -1.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "37c4aa65-2ab7-5535-9871-7221a216809c")
+	)
+	(fp_line
+		(start 2.4 -1.7)
+		(end 2.4 -1.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c5892ec6-9143-56e7-b9e5-bc20176d1043")
+	)
+	(fp_line
+		(start -2.25 -1.3)
 		(end -1.75 -0.492893)
 		(stroke
 			(width 0.1)
@@ -186,7 +216,7 @@
 	)
 	(fp_line
 		(start -1.75 -0.492893)
-		(end -1.25 -1.2)
+		(end -1.25 -1.3)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -195,8 +225,8 @@
 		(uuid "96ff2f1b-c2b6-4493-868a-410acc3f7e79")
 	)
 	(fp_line
-		(start 0 -1.2)
-		(end -2.85 -1.2)
+		(start 0 -1.3)
+		(end -2.85 -1.3)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -205,8 +235,8 @@
 		(uuid "464fcad4-231d-4cc4-a632-286331e47b28")
 	)
 	(fp_line
-		(start 0 -1.2)
-		(end 2.85 -1.2)
+		(start 0 -1.3)
+		(end 2.85 -1.3)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -215,7 +245,7 @@
 		(uuid "55d537d5-ba99-49e9-828d-55edd158ef61")
 	)
 	(fp_line
-		(start 2.85 -1.2)
+		(start 2.85 -1.3)
 		(end 2.85 2.3)
 		(stroke
 			(width 0.1)
@@ -246,68 +276,68 @@
 		)
 	)
 	(pad "1" smd rect
-		(at -1.75 -1.15)
-		(size 0.3 1.3)
+		(at -1.75 -1)
+		(size 0.3 0.7)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(uuid "239cdf88-a284-483a-94b2-481c5225bd2f")
 	)
 	(pad "2" smd rect
-		(at -1.25 -1.15)
-		(size 0.3 1.3)
+		(at -1.25 -1)
+		(size 0.3 0.7)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(uuid "30805cad-cc7b-442a-8229-b229082ca16a")
 	)
 	(pad "3" smd rect
-		(at -0.75 -1.15)
-		(size 0.3 1.3)
+		(at -0.75 -1)
+		(size 0.3 0.7)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(uuid "63c6f832-c877-4b60-a222-fdd24c5dc92f")
 	)
 	(pad "4" smd rect
-		(at -0.25 -1.15)
-		(size 0.3 1.3)
+		(at -0.25 -1)
+		(size 0.3 0.7)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(uuid "9626b2e3-fb11-4482-aad3-cad122d95454")
 	)
 	(pad "5" smd rect
-		(at 0.25 -1.15)
-		(size 0.3 1.3)
+		(at 0.25 -1)
+		(size 0.3 0.7)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(uuid "3d00e413-5337-45de-be11-29af21b2f9db")
 	)
 	(pad "6" smd rect
-		(at 0.75 -1.15)
-		(size 0.3 1.3)
+		(at 0.75 -1)
+		(size 0.3 0.7)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(uuid "cb8fbca7-a94d-4e8f-a7f6-1317d41dd45d")
 	)
 	(pad "7" smd rect
-		(at 1.25 -1.15)
-		(size 0.3 1.3)
+		(at 1.25 -1)
+		(size 0.3 0.7)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(uuid "71bfacca-d09c-4f55-8a48-0cbb8cd06890")
 	)
 	(pad "8" smd rect
-		(at 1.75 -1.15)
-		(size 0.3 1.3)
+		(at 1.75 -1)
+		(size 0.3 0.7)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(uuid "8980ef2b-77bd-481c-ad8d-d74a331642da")
 	)
 	(pad "MP" smd rect
-		(at -2.54 2.2)
-		(size 0.3 2)
+		(at -2.54 1.65)
+		(size 0.3 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(uuid "1ddddb73-2b46-40f7-93e9-48d5fe6111c3")
 	)
 	(pad "MP" smd rect
-		(at 2.54 2.2)
-		(size 0.3 2)
+		(at 2.54 1.65)
+		(size 0.3 1)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 		(uuid "4b9f029f-19a2-4150-b298-a3f719711477")
 	)
-	(model "${KICAD9_3DMODEL_DIR}/Connector_FFC-FPC.3dshapes/Hirose_FH12-8S-0.5SH_1x08-1MP_P0.50mm_Horizontal.wrl"
+	(model "${KIPRJMOD}/ambit_usbc.3dshapes/Molex_5034800800_1x08-1MP_P0.50mm_Horizontal.step"
 		(offset
-			(xyz 0 -0.5 0)
+			(xyz 0 0 0)
 		)
 		(scale
 			(xyz 1 1 1)

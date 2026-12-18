@@ -321,12 +321,12 @@
 		(size 0.3 1.5)
 		(layers "B.Cu" "B.Paste" "B.Mask")
 	)
-	(pad "S1" smd rect
+	(pad "SH" smd rect
 		(at 3.6 -0.03)
 		(size 0.7 1.4)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 	)
-	(pad "S1" smd rect
+	(pad "SH" smd rect
 		(at -3.6 -0.03)
 		(size 0.7 1.4)
 		(layers "B.Cu" "B.Paste" "B.Mask")

@@ -1,18 +1,9 @@
-ERC report (2026-11-12T12:52:58, Encoding UTF8)
+ERC report (2026-12-17T22:27:04, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
-[lib_symbol_mismatch]: Symbol 'USB_C_Plug_USB2.0' doesn't match copy in library 'Connector'
-    ; warning
-    @(38.10 mm, 76.20 mm): Symbol J1 [USB_C_Plug_USB2.0]
-[lib_symbol_mismatch]: Symbol 'BC846' doesn't match copy in library 'Transistor_BJT'
-    ; warning
-    @(215.90 mm, 76.20 mm): Symbol Q1 [BC846]
-[lib_symbol_mismatch]: Symbol 'BC846' doesn't match copy in library 'Transistor_BJT'
-    ; warning
-    @(215.90 mm, 101.60 mm): Symbol Q2 [BC846]
 
- ** ERC messages: 3  Errors 0  Warnings 3
+ ** ERC messages: 0  Errors 0  Warnings 0
 
  ** Ignored checks:
     - Global label only appears once in the schematic

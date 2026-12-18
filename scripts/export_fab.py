@@ -3,7 +3,7 @@
 
 Usage: python scripts/export_fab.py
 Produces: Gerbers + drill (zipped for upload), schematic PDF, BOM, assembly
-drawing, placement file, STEP (for the 3D-printed case) and 3D renders.
+drawing, placement file, STEP (for the case) and 3D renders.
 ERC/DRC reports go to fab/reports/. Exit code 1 if ERC or DRC is not clean.
 """
 import os
@@ -18,7 +18,7 @@ CLI = os.environ.get('KICAD_DIR', 'C:/Program Files/KiCad/10.0').replace('\\', '
 SCH = os.path.join(PROJ, NAME + '.kicad_sch')
 PCB = os.path.join(PROJ, NAME + '.kicad_pcb')
 FAB = os.path.join(PROJ, 'fab')
-GERBER_LAYERS = 'F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts'
+GERBER_LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts'
 
 
 def cli(*args):
@@ -47,16 +47,16 @@ def main():
 
     cli('sch', 'export', 'pdf', '-o', os.path.join(FAB, NAME + '-schematic.pdf'), SCH)
     cli('sch', 'export', 'bom', '-o', os.path.join(FAB, NAME + '-bom.csv'),
-        '--fields', 'Reference,Value,Footprint,MPN,LCSC,Alt,${QUANTITY}',
-        '--labels', 'Refs,Value,Footprint,MPN,LCSC,Alternative,Qty',
+        '--fields', 'Reference,Value,Footprint,MPN,Manufacturer,LCSC,Alt,${QUANTITY}',
+        '--labels', 'Refs,Value,Footprint,MPN,Manufacturer,LCSC,Alternative,Qty',
         '--group-by', 'Value,Footprint,MPN', SCH)
     cli('pcb', 'export', 'pdf', '--mode-single', '--layers', 'F.Fab,F.SilkS,Edge.Cuts', '--ibt', '--ev',
         '-o', os.path.join(FAB, NAME + '-assembly-top.pdf'), PCB)
     cli('pcb', 'export', 'pos', '--side', 'front', '--format', 'csv', '--units', 'mm',
         '-o', os.path.join(FAB, NAME + '-pos.csv'), PCB)
     cli('pcb', 'export', 'step', '--subst-models', '--force', '-o', os.path.join(FAB, NAME + '.step'), PCB)
-    cli('pcb', 'render', '-o', os.path.join(FAB, NAME + '-top.png'), '--side', 'top', '-w', '900', '-h', '1300',
-        '--zoom', '0.95', '--background', 'opaque', '--quality', 'high', PCB)
+    cli('pcb', 'render', '-o', os.path.join(FAB, NAME + '-top.png'), '--side', 'top', '-w', '800', '-h', '1500',
+        '--zoom', '0.55', '--pan', '0,-5,0', '--background', 'opaque', '--quality', 'high', PCB)
     cli('pcb', 'render', '-o', os.path.join(FAB, NAME + '-iso.png'), '-w', '1400', '-h', '1000', '--zoom', '0.9',
         '--rotate', '305,0,30', '--perspective', '--background', 'opaque', '--quality', 'high', PCB)
 

@@ -23,17 +23,16 @@ EXPECTED = {
     'U1.3': 'USB_D+', 'U1.4': 'USB_D-', 'U1.7': 'VBUS', 'U1.8': 'VBUS', 'U1.5': 'V3', 'U1.6': 'V3',
     'U1.2': 'GND', 'U1.25': 'GND',
     # USB-C plug, Rd on CC
-    'J1.A1': 'GND', 'J1.A12': 'GND', 'J1.B1': 'GND', 'J1.B12': 'GND', 'J1.S1': 'GND',
+    'J1.A1': 'GND', 'J1.A12': 'GND', 'J1.B1': 'GND', 'J1.B12': 'GND', 'J1.SH': 'GND',
     'J1.A4': 'VBUS', 'J1.A9': 'VBUS', 'J1.B4': 'VBUS', 'J1.B9': 'VBUS',
     'J1.A5': 'CC', 'J1.A6': 'USB_D+', 'J1.A7': 'USB_D-', 'J1.B5': None,
     'R1.1': 'CC', 'R1.2': 'GND',
-    'U2.1': 'USB_D-', 'U2.3': 'USB_D+', 'U2.6': None, 'U2.4': None, 'U2.5': 'VBUS', 'U2.2': 'GND',
-    # auto-reset (AmbitFlasher circuit)
-    'R2.1': 'DTR', 'R2.2': 'Q1_B', 'Q1.1': 'Q1_B', 'Q1.2': 'RTS', 'Q1.3': 'reset_EN',
-    'R3.1': 'RTS', 'R3.2': 'Q2_B', 'Q2.1': 'Q2_B', 'Q2.2': 'DTR', 'Q2.3': 'BOOT',
+    'U2.3': 'USB_D-', 'U2.6': 'USB_D+', 'U2.1': None, 'U2.4': None, 'U2.5': 'VBUS', 'U2.2': 'GND',
+    # auto-reset (AmbitFlasher circuit) in one UMH3N: E1 B1 C2 E2 B2 C1 (ROHM datasheet, page 1)
+    'Q1.1': 'RTS', 'Q1.2': 'DTR', 'Q1.3': 'BOOT', 'Q1.4': 'DTR', 'Q1.5': 'RTS', 'Q1.6': 'reset_EN',
     # LED on ACT#
     'R4.1': 'V3', 'R4.2': 'LED_A', 'D1.2': 'LED_A', 'D1.1': 'LED_K',
-    'C1.1': 'VBUS', 'C1.2': 'GND', 'C2.1': 'VBUS', 'C2.2': 'GND', 'C3.1': 'V3', 'C3.2': 'GND',
+    'C1.1': 'VBUS', 'C1.2': 'GND', 'C3.1': 'V3', 'C3.2': 'GND',
 }
 
 
