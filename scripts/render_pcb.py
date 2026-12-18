@@ -14,7 +14,7 @@ import fitz
 PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KICAD_CLI = os.environ.get('KICAD_DIR', 'C:/Program Files/KiCad/10.0').replace('\\', '/') + '/bin/kicad-cli.exe'
 X0, Y0 = 150.0, 100.0
-XMIN, XMAX, YMIN, YMAX = -9.5, 9.5, -2.0, 27.0
+XMIN, XMAX, YMIN, YMAX = -6.0, 6.0, -2.0, 14.0
 PT = 72 / 25.4
 
 

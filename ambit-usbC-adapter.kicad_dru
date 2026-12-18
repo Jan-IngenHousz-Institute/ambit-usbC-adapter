@@ -39,25 +39,24 @@
 #----------------------------------------------------------------------------------------------------
 
 #----------------------------------------------------------------------------------------------------
-# Ambit USB-C adapter additions: AISLER 2 layer 0.8mm stackup is only offered with 70um copper + ENIG
-# (https://community.aisler.net/t/2-layers-0-8mm-70-m-stackup/5526). Limits below follow the
-# "2 Layer 70um ENIG" design rules (https://community.aisler.net/t/2-layer-1-6mm-70-m-enig-design-rules/5465).
+# Ambit USB-C adapter additions: AISLER "4 Layer 0.8 mm 35 um ENIG"
+# (stackup https://community.aisler.net/t/5460, limits https://community.aisler.net/t/3733).
 
-(rule "70um Cu: min track width"
-    (constraint track_width (min 0.175mm)))
+(rule "35um Cu: min track width"
+    (constraint track_width (min 0.125mm)))
 
-(rule "70um Cu: copper to copper"
-    (constraint clearance (min 0.175mm))
+(rule "35um Cu: copper to copper"
+    (constraint clearance (min 0.125mm))
     (condition "A.Type != 'Zone' || B.Type != 'Zone'"))
 
-(rule "70um Cu: via drill and annular ring"
+(rule "Via drill and annular ring"
     (constraint hole_size (min 0.25mm) (max 0.45mm))
-    (constraint annular_width (min 0.175mm))
+    (constraint annular_width (min 0.1mm))
     (condition "A.Type == 'Via'"))
 
 (rule "PTH drill and annular ring"
     (constraint hole_size (min 0.5mm))
-    (constraint annular_width (min 0.3mm))
+    (constraint annular_width (min 0.2mm))
     (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'"))
 
 (rule "NPTH to copper"

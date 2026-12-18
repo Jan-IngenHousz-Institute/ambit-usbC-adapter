@@ -6,12 +6,11 @@ Run with KiCad's bundled Python (it provides the pcbnew module):
 KICAD_DIR is the KiCad 10 install folder (default C:/Program Files/KiCad/10.0).
 
 All coordinates are mm, board-local: x from the board centre line, y from the
-plug shoulder edge (y = 0) towards the FFC end. Rules: AISLER 2 layer 0.8 mm,
-70 um Cu (0.175 mm track/space, vias 0.65/0.3 mm).
+plug shoulder edge (y = 0) towards the FFC end. Rules: AISLER 4 layer 0.8 mm,
+35 um Cu (0.125 mm track/space, vias 0.45/0.25 mm, copper 0.3 mm from the edge).
 
-Layout: every part except the FFC connector J2 is packed into the plug end
-(y < 13.8); the band between that group and J2 only carries the five FFC
-signals. The two case holes sit on both sides of J2.
+Stack: F.Cu parts and signals, In1.Cu GND plane, In2.Cu 5 V plane, B.Cu a few
+signal hops and GND. All parts sit on F.Cu; only the plug also solders to B.Cu.
 """
 import os
 import re
@@ -25,131 +24,110 @@ import pcbnew
 PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = 'ambit-usbC-adapter'
 KICAD = os.environ.get('KICAD_DIR', 'C:/Program Files/KiCad/10.0').replace('\\', '/')
-TEMPLATE = os.path.join(PROJ, 'scripts', 'aisler-2-layer-template.kicad_pcb')
+TEMPLATE = os.path.join(PROJ, 'scripts', 'aisler-4-layer-template.kicad_pcb')
 X0, Y0 = 150.0, 100.0           # absolute position of the board-local origin
 
 # ---------------------------------------------------------------- board geometry
-W, L = 14.0, 27.0
-TONGUE_W, TONGUE_H, TONGUE_R = 6.10, 0.90, 0.30    # plug tongue, XKB drawing
-CORNER_R = 1.0
-YQ = 9.0                                            # CH9102F centre
-HOLE = (5.2, 24.0)                                  # 2 mm case holes at (+-x, y), beside J2
-FFC_Y = L - 3.55                                    # J2 origin (MP pads 0.35 from edge)
+W, L = 10.2, 12.6            # AISLER needs the shortest side over 10 mm
+TONGUE_W, TONGUE_H, TONGUE_R = 6.10, 0.90, 0.30    # plug tongue, SHOU HAN / XKB drawing
+CORNER_R = 0.5
+FFC_Y = L - 2.45                                    # J2 origin (MP pads 0.3 from the edge)
+VIA = (0.5, 0.25)                                   # diameter, drill
 
 # ---------------------------------------------------------------- placement
 PLACE = {   # ref: (x, y, rotation)
     'J1': (0.0, 1.08, 180),     # USB-C plug, shoulder edge at y = 0
-    'U2': (4.03, 4.15, 0),      # ESD, taps D- above / D+ below the crossover
-    'R1': (-2.25, 3.5, 180),    # CC Rd
-    'C1': (-5.15, 1.85, 90),    # VBUS bulk, beside the plug
-    'C2': (-5.15, 5.29, 270),   # VBUS decoupling
-    'C3': (-2.6, 5.15, 180),    # V3 decoupling
-    'U1': (0.0, YQ, 270),       # CH9102F: D+/D- up, UART right, VDD5/ACT left
-    'R4': (-4.97, 7.83, 180),   # LED resistor
-    'D1': (-4.97, 9.43, 180),   # LED, cathode towards U1
-    'Q1': (-4.97, 12.0, 180),   # reset_EN driver
-    'R2': (-1.25, 12.95, 180),
-    'Q2': (5.2, 8.05, 270),     # BOOT driver
-    'R3': (6.1, 11.85, 90),
-    'H1': (-HOLE[0], HOLE[1], 0),
-    'H2': (HOLE[0], HOLE[1], 0),
+    'R1': (-0.24, 2.6, 0),      # CC Rd
+    'C3': (-2.72, 2.8, 180),    # V3 decoupling, at U1 pins 5/6
+    'C1': (-4.47, 3.22, 90),    # VBUS decoupling, at U1 pins 7/8
+    'U2': (3.55, 4.13, 270),    # ESD array
+    'U1': (-1.03, 5.9, 270),    # CH9102F: USB up, VBUS/LED left, UART right
+    'R4': (-4.47, 5.44, 270),   # LED resistor
+    'D1': (-4.47, 7.68, 90),    # LED on ACT#
+    'Q1': (3.16, 7.3, 180),     # auto-reset, dual NPN; keep its body clear of the J2 latch
     'J2': (0.0, FFC_Y, 0),      # Ambit FFC, cable leaves through the bottom edge
 }
+# AISLER's break-off bridges sit mid-edge (x = +-5.1, y = 5.9): keep the capacitors away from there
 
 # ---------------------------------------------------------------- routing
-F, B = 'F', 'B'
-TU = YQ - 2.0875        # U1 top pin row (pins 1..6)
-XL, XR = -2.0875, 2.0875  # U1 left (7..12) / right (19..24) pin columns
+F, IN1, IN2, B = 'F', 'In1', 'In2', 'B'
+PLANES = [(F, 'GND'), (IN1, 'GND'), (IN2, 'VBUS'), (B, 'GND')]
 TRACKS = [  # (net, layer, width, points)
-    # plug GND / VBUS escapes; A4/B9 and A9/B4 are tied by vias, B.Cu bar joins both sides
-    ('GND', F, 0.3, [(-2.75, 1.05), (-2.75, 2.35)]),
-    ('GND', F, 0.3, [(-3.6, 1.11), (-3.6, 1.95), (-2.75, 2.35)]),
-    ('GND', B, 0.3, [(-2.75, 1.05), (-2.75, 2.35)]),
-    ('GND', F, 0.3, [(2.75, 1.05), (2.75, 1.9), (3.45, 2.05)]),     # via clears the U2 pin-1 mark
-    ('GND', B, 0.3, [(2.75, 1.05), (2.75, 1.9), (3.45, 2.05)]),
-    ('GND', B, 0.3, [(3.6, 1.11), (3.45, 2.05)]),
-    ('VBUS', F, 0.3, [(-1.25, 1.05), (-1.25, 1.9), (-1.4, 2.45)]),
-    ('VBUS', B, 0.3, [(-1.25, 1.05), (-1.25, 1.9), (-1.4, 2.45)]),
-    ('VBUS', F, 0.3, [(1.25, 1.05), (1.25, 1.9), (1.4, 2.45)]),
-    ('VBUS', B, 0.3, [(1.25, 1.05), (1.25, 1.9), (1.4, 2.45)]),
-    ('VBUS', B, 0.4, [(-1.4, 2.45), (1.4, 2.45)]),
-    # VBUS to the ESD array (B.Cu, up next to the board edge)
-    ('VBUS', B, 0.4, [(1.4, 2.45), (2.05, 3.1), (5.5, 3.1), (6.35, 2.25)]),
-    ('VBUS', F, 0.3, [(6.35, 2.25), (6.5, 2.4), (6.5, 4.15), (5.38, 4.15)]),
-    # VBUS bulk / decoupling caps beside the plug
-    ('VBUS', B, 0.4, [(-4.2, 3.57), (-1.8, 3.57)]),
-    ('VBUS', F, 0.4, [(-5.15, 2.7125), (-5.15, 4.4275)]),
-    ('VBUS', F, 0.4, [(-5.15, 3.57), (-4.2, 3.57)]),
-    # VBUS trunk on B.Cu: plug -> VDD5/VBUS pins (via in the U1 corner) -> FFC
-    ('VBUS', B, 0.5, [(-1.4, 2.45), (-1.8, 2.85), (-1.8, 5.9), (-2.75, 6.85)]),
-    ('VBUS', B, 0.5, [(-2.75, 6.85), (-2.75, 13.7), (-1.5, 14.95), (-1.5, 20.3)]),
-    ('VBUS', F, 0.4, [(-2.75, 6.85), (-2.45, 7.15), (-2.45, YQ - 1.25)]),
-    ('VBUS', F, 0.25, [(-2.45, YQ - 1.25), (-2.45, YQ - 0.75)]),
-    ('VBUS', F, 0.3, [(-1.5, 20.3), (-1.75, 21.8)]),
-    ('VBUS', F, 0.3, [(-1.5, 20.3), (-1.25, 21.8)]),
-    # CC -> Rd
-    ('/CC', F, 0.2, [(-0.75, 1.05), (-0.75, 3.5), (-1.3375, 3.5)]),
-    # USB D+ (top) and D- (crosses under D+ on B.Cu), ESD taps
-    ('/USB_D+', F, 0.2, [(-0.25, 1.05), (-0.25, 4.2), (0.25, 4.7), (0.25, TU)]),
-    ('/USB_D+', F, 0.2, [(0.25, 5.1), (2.68, 5.1)]),
-    ('/USB_D-', F, 0.2, [(0.25, 1.05), (0.25, 3.2), (2.68, 3.2)]),
-    ('/USB_D-', F, 0.2, [(0.25, 3.2), (0.55, 3.7)]),
-    ('/USB_D-', B, 0.2, [(0.55, 3.7), (-0.6, 4.95)]),
-    ('/USB_D-', F, 0.2, [(-0.6, 4.95), (-0.25, 5.3), (-0.25, TU)]),
-    # local GND
-    ('GND', F, 0.3, [(-3.4625, 5.15), (-3.3, 4.4), (-3.1625, 3.5), (-2.75, 2.35)]),
-    ('GND', F, 0.3, [(2.68, 4.15), (4.03, 4.15)]),
-    ('GND', F, 0.25, [(0.75, TU), (0.75, YQ - 1.1)]),
-    ('GND', F, 0.3, [(-5.15, 6.1525), (-6.3, 6.15)]),
-    ('GND', F, 0.3, [(-5.15, 0.9875), (-6.2, 2.0)]),
-    ('GND', F, 0.25, [(-0.75, 21.8), (-0.5, 20.9)]),
-    ('GND', F, 0.25, [(-0.25, 21.8), (-0.5, 20.9)]),
-    ('GND', F, 0.3, [(-2.54, 25.0), (-3.25, 25.0)]),
-    ('GND', F, 0.3, [(2.54, 25.0), (3.25, 25.0)]),
+    ('/CC', F, 0.15, [(-0.75, 1.05), (-0.75, 2.6)]),
+    # USB D+ stays on top; D- hops under it on B.Cu
+    ('/USB_D+', F, 0.15, [(-0.25, 1.05), (-0.25, 3.05), (-0.78, 3.58), (-0.78, 3.96)]),
+    ('/USB_D+', F, 0.15, [(-0.25, 3.05), (0.0, 3.3), (1.65, 3.3), (2.35, 4.0), (3.55, 4.0), (4.5, 4.95), (4.5, 5.27)]),
+    ('/USB_D-', F, 0.15, [(0.25, 1.05), (0.25, 1.75), (0.55, 2.05), (0.95, 2.05), (1.6, 2.7), (2.6, 2.7)]),
+    ('/USB_D-', F, 0.15, [(1.7, 2.7), (1.7, 2.82)]),
+    ('/USB_D-', B, 0.15, [(1.7, 2.82), (1.27, 3.25), (-1.25, 3.25), (-1.35, 3.15)]),
+    ('/USB_D-', F, 0.15, [(-1.35, 3.15), (-1.35, 3.5), (-1.28, 3.57), (-1.28, 3.96)]),
     # V3 (internal LDO) -> VIO, C3, LED resistor
-    ('/V3', F, 0.2, [(-0.75, TU), (-1.25, TU)]),
-    ('/V3', F, 0.25, [(-1.25, TU), (-1.25, 5.15)]),
-    ('/V3', F, 0.25, [(-1.25, 6.15), (-3.2, 6.15), (-4.0575, 7.0), (-4.0575, 7.83)]),
+    ('/V3', F, 0.15, [(-2.28, 2.8), (-2.28, 3.96)]),
+    ('/V3', F, 0.15, [(-4.47, 4.93), (-3.82, 4.28), (-1.78, 4.28)]),
     # LED: R4 -> D1 -> ACT#
-    ('/LED_A', F, 0.25, [(-5.8825, 7.83), (-5.845, 9.43)]),
-    ('/LED_K', F, 0.2, [(-4.095, 9.43), (-3.7, 9.25), (XL, 9.25)]),
-    # UART: CH9102F TXD -> Ambit Rxd (J2.7), RXD <- Ambit Txd (J2.6); straight down to J2
-    ('/Rxd', F, 0.2, [(XR, YQ + 0.25), (3.5, YQ + 0.25), (3.5, 12.75), (1.25, 12.75), (1.25, 22.3)]),
-    ('/Txd', F, 0.2, [(XR, YQ + 0.75), (3.1, YQ + 0.75), (3.1, 12.35), (0.75, 12.35), (0.75, 22.3)]),
-    # DTR: Q2 emitter on top, hop under the UART pair and RTS (B.Cu) to R2
-    ('/DTR', F, 0.2, [(XR, YQ - 0.75), (3.1, YQ - 0.75), (3.6, YQ - 0.75), (4.25, 7.6)]),
-    ('/DTR', B, 0.2, [(3.1, YQ - 0.75), (1.6, 9.75), (1.6, 12.0), (-0.34, 14.0)]),
-    ('/DTR', F, 0.2, [(-0.34, 14.0), (-0.3375, 12.95)]),
-    # RTS: under U1 to the Q1 emitter, hop under the UART pair and BOOT (B.Cu) to R3
-    ('/RTS', F, 0.2, [(XR, YQ + 1.25), (2.4, YQ + 1.25), (2.4, 11.95), (-2.6, 11.95), (-3.5, 11.05),
-                      (-4.0325, 11.05)]),
-    ('/RTS', B, 0.2, [(2.4, 11.6), (3.7, 12.9), (5.05, 12.9)]),
-    ('/RTS', F, 0.2, [(5.05, 12.9), (6.1, 12.7625)]),
-    # auto-reset outputs
-    ('/Q1_B', F, 0.2, [(-4.0325, 12.95), (-2.1625, 12.95)]),
-    ('/Q2_B', F, 0.2, [(6.1, 10.9375), (6.1, 7.6)]),
-    ('/reset_EN', F, 0.2, [(-5.9075, 12.0), (-5.9075, 14.3), (0.25, 20.4575), (0.25, 22.3)]),
-    ('/BOOT', F, 0.2, [(5.2, 8.9875), (5.2, 9.9), (4.4, 10.7), (4.4, 13.15), (1.75, 13.15), (1.75, 22.3)]),
+    ('/LED_A', F, 0.15, [(-4.47, 5.95), (-4.47, 7.195)]),
+    ('/LED_K', F, 0.15, [(-4.47, 8.165), (-3.6, 7.295), (-3.6, 6.4), (-3.35, 6.15), (-2.97, 6.15)]),
+    # UART: CH9102F TXD -> Ambit Rxd (J2.7), RXD <- Ambit Txd (J2.6)
+    ('/Txd', F, 0.15, [(0.91, 6.65), (1.4, 6.65), (1.95, 6.1)]),
+    ('/Txd', B, 0.15, [(1.95, 6.1), (2.3, 6.45), (2.3, 9.4)]),
+    ('/Txd', F, 0.15, [(2.3, 9.4), (1.95, 9.75), (1.05, 9.75), (0.75, 9.45), (0.75, 9.15)]),
+    ('/Rxd', F, 0.15, [(0.91, 6.15), (1.25, 6.15), (1.7, 5.7), (1.7, 5.5)]),
+    ('/Rxd', B, 0.15, [(1.7, 5.5), (1.3, 5.9), (1.3, 8.45)]),
+    ('/Rxd', F, 0.15, [(1.3, 8.45), (1.25, 8.5), (1.25, 9.15)]),
+    # auto-reset: DTR -> Q1.4/2, RTS -> Q1.5/1, reset_EN and BOOT to the FFC
+    ('/DTR', F, 0.15, [(0.91, 5.15), (1.4, 5.15), (1.7, 4.85)]),
+    ('/DTR', B, 0.15, [(1.7, 4.85), (3.1, 6.25), (3.1, 6.3)]),
+    ('/DTR', F, 0.15, [(3.1, 6.3), (2.75, 6.65), (2.32, 6.65)]),
+    ('/DTR', F, 0.15, [(2.7, 6.65), (3.35, 7.3), (4.0, 7.3)]),
+    ('/RTS', F, 0.15, [(0.91, 7.15), (1.55, 7.15), (1.7, 7.3), (2.32, 7.3)]),
+    ('/RTS', F, 0.15, [(2.7, 7.3), (3.35, 7.95), (4.0, 7.95)]),
+    ('/RTS', F, 0.15, [(2.32, 7.3), (2.7, 7.3)]),
+    ('/reset_EN', F, 0.15, [(2.32, 7.95), (1.15, 7.95), (0.25, 8.85), (0.25, 9.15)]),
+    ('/BOOT', F, 0.15, [(4.0, 6.65), (4.4, 6.65), (4.72, 6.97), (4.72, 8.2), (4.02, 8.9), (1.75, 8.9), (1.75, 9.15)]),
+    # VBUS: every pad drops to the In2 plane next to it
+    ('VBUS', F, 0.25, [(-1.25, 1.05), (-1.25, 2.05), (-1.4, 2.2)]),
+    ('VBUS', B, 0.25, [(-1.25, 1.05), (-1.25, 2.05), (-1.4, 2.2)]),
+    ('VBUS', F, 0.25, [(1.25, 1.05), (1.25, 1.85), (1.6, 2.2), (1.9, 2.2)]),
+    ('VBUS', B, 0.25, [(1.25, 1.05), (1.25, 1.85), (1.6, 2.2), (1.9, 2.2)]),
+    ('VBUS', F, 0.25, [(-4.47, 3.8), (-3.8, 3.8)]),
+    ('VBUS', F, 0.25, [(-2.97, 4.65), (-2.97, 5.15), (-3.6, 5.15), (-3.75, 5.0)]),
+    ('VBUS', F, 0.25, [(3.55, 5.27), (3.55, 4.84), (3.05, 4.34), (2.04, 4.34), (1.95, 4.25)]),
+    ('VBUS', F, 0.25, [(-2.5, 9.2), (-1.25, 9.2), (-1.25, 10.75), (-1.5, 11.0)]),
+    # GND: plug contacts and shell, then one via per pad group
+    ('GND', F, 0.25, [(-3.6, 1.11), (-2.75, 1.11), (-2.75, 2.15), (-3.2, 2.6), (-3.2, 2.8)]),
+    ('GND', F, 0.25, [(-3.71, 1.11), (-4.45, 1.85), (-4.45, 2.74)]),
+    ('GND', B, 0.25, [(-2.75, 1.05), (-2.75, 2.15)]),
+    ('GND', F, 0.25, [(2.75, 1.05), (3.55, 1.05), (4.4, 1.9)]),
+    ('GND', B, 0.25, [(2.75, 1.1), (3.6, 1.1), (4.4, 1.9)]),
+    ('GND', F, 0.25, [(3.55, 1.05), (3.55, 3.4), (4.2, 4.05), (4.25, 4.05)]),
+    ('GND', F, 0.25, [(0.27, 2.75), (0.9, 2.75)]),
+    ('GND', F, 0.25, [(-0.28, 3.96), (-0.28, 4.9)]),
+    ('GND', F, 0.25, [(-0.75, 9.15), (-0.75, 11.0)]),
+    ('GND', F, 0.25, [(-0.25, 9.15), (-0.25, 10.75), (0.0, 11.0)]),
+    ('GND', F, 0.25, [(-2.54, 11.8), (-3.1, 11.8)]),
+    ('GND', F, 0.25, [(2.54, 11.8), (3.1, 11.8)]),
 ]
 
 VIAS = [  # (net, x, y)
-    ('GND', -2.75, 2.35), ('GND', 3.45, 2.05),
-    ('VBUS', -1.4, 2.45), ('VBUS', 1.4, 2.45), ('VBUS', 6.35, 2.25),
-    ('VBUS', -4.2, 3.57), ('VBUS', -2.75, 6.85), ('VBUS', -1.5, 20.3),
-    ('/USB_D-', 0.55, 3.7), ('/USB_D-', -0.6, 4.95),
-    ('GND', 4.03, 4.15), ('GND', -6.3, 6.15), ('GND', -6.2, 2.0), ('GND', 3.0, 6.5),
-    ('GND', -0.5, 20.9), ('GND', -3.25, 25.0), ('GND', 3.25, 25.0),
-    ('/DTR', 3.1, YQ - 0.75), ('/DTR', -0.34, 14.0),
-    ('/RTS', 2.4, 11.6), ('/RTS', 5.05, 12.9),
-    # GND stitching in the free band
-    ('GND', -6.3, 15.2), ('GND', 6.3, 15.2), ('GND', 3.0, 15.2), ('GND', -3.0, 15.5),
-    ('GND', -6.3, 19.0), ('GND', 6.3, 19.0), ('GND', 3.0, 19.5), ('GND', -3.6, 19.6),
+    ('/USB_D-', 1.7, 2.82), ('/USB_D-', -1.35, 3.15),
+    ('/Txd', 1.95, 6.1), ('/Txd', 2.3, 9.4),
+    ('/Rxd', 1.7, 5.5), ('/Rxd', 1.3, 8.45),
+    ('/DTR', 1.7, 4.85), ('/DTR', 3.1, 6.3),
+    ('VBUS', -1.4, 2.2), ('VBUS', 1.9, 2.2), ('VBUS', -3.8, 3.8), ('VBUS', -3.75, 5.0),
+    ('VBUS', 1.95, 4.25), ('VBUS', -2.5, 9.2), ('VBUS', -1.5, 11.0),
+    ('GND', -2.75, 2.15), ('GND', -4.45, 1.85), ('GND', 4.4, 1.9), ('GND', 4.25, 4.05), ('GND', 0.9, 2.75),
+    ('GND', -0.75, 11.0), ('GND', 0.0, 11.0), ('GND', -3.1, 11.8), ('GND', 3.1, 11.8),
+    # U1 thermal pad, in the gaps between its four paste openings
+    ('GND', -1.93, 5.9), ('GND', -1.03, 5.9), ('GND', -0.13, 5.9),
+    # GND stitching
+    ('GND', -3.3, 10.4), ('GND', 3.3, 10.4),
 ]
 
 SILK = [  # (layer, text, x, y, size, rotation)
-    ('F.SilkS', 'FLPPD', -4.6, 21.0, 0.8, 0),
-    ('B.SilkS', 'AMBIT to USB-C', 0.0, 17.0, 1.0, 0),
-    ('B.SilkS', 'v1.1  2026', 0.0, 18.5, 0.8, 0),
+    ('F.SilkS', '+5V', -4.1, 10.1, 0.8, 90),
+    ('F.SilkS', 'FLPPD', 4.1, 10.5, 0.8, 90),
+    ('B.SilkS', 'AMBIT', 0.0, 10.1, 1.0, 0),
+    ('B.SilkS', 'v1.2', 0.0, 11.9, 0.8, 0),
 ]
 
 
@@ -162,7 +140,7 @@ def P(x, y):
 
 
 def layer(side):
-    return pcbnew.F_Cu if side == F else pcbnew.B_Cu
+    return {F: pcbnew.F_Cu, IN1: pcbnew.In1_Cu, IN2: pcbnew.In2_Cu, B: pcbnew.B_Cu}[side]
 
 
 # ---------------------------------------------------------------- netlist
@@ -177,7 +155,7 @@ def read_netlist():
         comps[ref] = {
             'value': re.search(r'\(value "([^"]*)"\)', chunk).group(1),
             'footprint': re.search(r'\(footprint "([^"]*)"\)', chunk).group(1),
-            'uuid': re.findall(r'\(tstamps "([^"]*)"\)', chunk)[-1],
+            'uuid': re.findall(r'\(tstamps "([^"]*)"', chunk)[-1],   # unit 1 of a multi-unit part
             'fields': re.findall(r'\(field \(name "([^"]+)"\) "([^"]*)"\)', chunk.split('(libsource')[0]),
         }
     nets = {}
@@ -207,9 +185,9 @@ def make_board():
     ds.m_TentViasBack = False
     tb = board.GetTitleBlock()
     tb.SetTitle('Ambit USB-C adapter (CH9102F)')
-    tb.SetRevision('1.1')
-    tb.SetDate('2026-10-22')
-    tb.SetComment(0, 'AISLER 2 layer, 0.8 mm, 70 um Cu, ENIG')
+    tb.SetRevision('1.2')
+    tb.SetDate('2026-12-17')
+    tb.SetComment(0, 'AISLER 4 layer, 0.8 mm, 35 um Cu, ENIG')
     tb.SetComment(1, 'J2 = AmbitFlasher FLIPPED pinout')
     return board, path
 
@@ -301,29 +279,29 @@ def add_tracks(board, netinfo):
         v = pcbnew.PCB_VIA(board)
         v.SetViaType(pcbnew.VIATYPE_THROUGH)
         v.SetPosition(P(x, y))
-        v.SetWidth(pcbnew.F_Cu, mm(0.65))      # KiCad 9 padstack API: layer first
-        v.SetDrill(mm(0.3))
+        v.SetWidth(pcbnew.F_Cu, mm(VIA[0]))      # KiCad 9 padstack API: layer first
+        v.SetDrill(mm(VIA[1]))
         v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
         v.SetNet(netinfo[net])
         board.Add(v)
 
 
 def add_zones(board, netinfo):
-    for lay in (pcbnew.F_Cu, pcbnew.B_Cu):
+    for side, net in PLANES:
         z = pcbnew.ZONE(board)
-        z.SetLayer(lay)
-        z.SetNet(netinfo['GND'])
+        z.SetLayer(layer(side))
+        z.SetNet(netinfo[net])
         ol = z.Outline()
         ol.NewOutline()
         for x, y in ((-W / 2, -TONGUE_H), (W / 2, -TONGUE_H), (W / 2, L), (-W / 2, L)):
             ol.Append(mm(X0 + x), mm(Y0 + y))
-        z.SetLocalClearance(mm(0.25))
+        z.SetLocalClearance(mm(0.15))
         z.SetMinThickness(mm(0.2))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
-        z.SetThermalReliefGap(mm(0.25))
-        z.SetThermalReliefSpokeWidth(mm(0.3))
+        z.SetThermalReliefGap(mm(0.15))
+        z.SetThermalReliefSpokeWidth(mm(0.2))
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
-        z.SetZoneName('GND_' + ('F' if lay == pcbnew.F_Cu else 'B'))
+        z.SetZoneName('%s_%s' % (net, side))
         board.Add(z)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 
